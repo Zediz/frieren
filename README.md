@@ -5,7 +5,7 @@
 [![PHP Version Require](https://img.shields.io/packagist/php-v/zediz/frieren.svg)](https://packagist.org/packages/zediz/frieren)
 [![License](https://img.shields.io/packagist/l/zediz/frieren.svg)](LICENSE)
 
-Utilería PHP para manejo de archivos en bucket y envío de correos electrónicos. Requiere PHP 8.2+.
+Utilería PHP para manejo de archivos en bucket y envío de correos electrónicos. Requiere PHP 8.0+.
 
 ## Instalación
 

@@ -11,7 +11,7 @@ $finder = PhpCsFixer\Finder::create()
 return (new PhpCsFixer\Config())
     ->setRules([
         '@PER-CS2.0' => true,
-        '@PHP82Migration' => true,
+        '@PHP80Migration' => true,
         'strict_param' => true,
         'array_syntax' => ['syntax' => 'short'],
         'ordered_imports' => ['sort_algorithm' => 'alpha'],
