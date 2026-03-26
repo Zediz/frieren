@@ -150,13 +150,20 @@ class Frieren {
             $templateName .= '.html';
         }
 
-        $projectRoot = __DIR__;
-        while (!file_exists($projectRoot . '/composer.json') && $projectRoot !== dirname($projectRoot)) {
-            $projectRoot = dirname($projectRoot);
-        }
+        // If installed via Composer, __DIR__ will be inside vendor/; navigate above it
+        $vendorPos = strpos(__DIR__, DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR);
+        if ($vendorPos !== false) {
+            $projectRoot = substr(__DIR__, 0, $vendorPos);
+        } else {
+            // Standalone/dev mode: traverse up looking for composer.json
+            $projectRoot = __DIR__;
+            while (!file_exists($projectRoot . '/composer.json') && $projectRoot !== dirname($projectRoot)) {
+                $projectRoot = dirname($projectRoot);
+            }
 
-        if (!file_exists($projectRoot . '/composer.json') && !empty($_SERVER['DOCUMENT_ROOT'])) {
-            $projectRoot = $_SERVER['DOCUMENT_ROOT'];
+            if (!file_exists($projectRoot . '/composer.json') && !empty($_SERVER['DOCUMENT_ROOT'])) {
+                $projectRoot = $_SERVER['DOCUMENT_ROOT'];
+            }
         }
 
         $templatePath = rtrim($projectRoot, '/') . '/email_templates/' . $templateName;
@@ -167,9 +174,17 @@ class Frieren {
 
         $templateContent = (string) file_get_contents($templatePath);
 
+        $normalizedReplacements = [];
+        foreach ($replacements as $key => $value) {
+            if (!str_starts_with($key, '||') || !str_ends_with($key, '||')) {
+                $key = '||' . trim($key, '|') . '||';
+            }
+            $normalizedReplacements[$key] = $value;
+        }
+
         return str_replace(
-            array_keys($replacements),
-            array_values($replacements),
+            array_keys($normalizedReplacements),
+            array_values($normalizedReplacements),
             $templateContent
         );
     }
