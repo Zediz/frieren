@@ -1,0 +1,55 @@
+{
+    "name": "zediz/frieren",
+    "description": "Utilería PHP para manejo de archivos en bucket y envío de correos electrónicos.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "utility",
+        "file-storage",
+        "bucket",
+        "email",
+        "phpmailer",
+        "php"
+    ],
+    "authors": [
+        {
+            "name": "Zediz",
+            "email": "dev@zediz.dev",
+            "homepage": "https://zediz.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "phpmailer/phpmailer": "^6.9",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zediz\\Frieren\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zediz\\Frieren\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs-fix": "php-cs-fixer fix",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "stan": "phpstan analyse src tests --level=8"
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
